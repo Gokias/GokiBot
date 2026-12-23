@@ -3,6 +3,7 @@ import argparse
 import asyncio
 import base64
 from collections import Counter
+from contextlib import closing
 from datetime import date, datetime, timedelta
 import itertools
 import json
@@ -98,7 +99,7 @@ def generate(people, now, preview=False):
     if not preview and not (datetime(2026, 12, 31, 23, 59, tzinfo=PT) <= now < DELIVERY + timedelta(days=1)):
         raise RuntimeError("Outside generation window")
     batch = {}
-    with sqlite3.connect(f"file:{ROOT}/db/poopbot_2026.db?mode=ro", uri=True) as db:
+    with closing(sqlite3.connect(f"file:{ROOT}/db/poopbot_2026.db?mode=ro", uri=True)) as db:
         db.execute("BEGIN")
         for person in people:
             uid = person["uid"]

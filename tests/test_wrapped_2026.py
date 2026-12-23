@@ -1,4 +1,5 @@
 import base64
+from contextlib import closing
 from datetime import timedelta
 import json
 from pathlib import Path
@@ -28,7 +29,7 @@ class WrappedTests(unittest.TestCase):
         self.assertEqual(s["best"][1], 2)
 
     def test_no_logs_outside_recipient_or_after_undo(self):
-        with sqlite3.connect(":memory:") as db:
+        with closing(sqlite3.connect(":memory:")) as db:
             db.execute("CREATE TABLE events(user_id,event_type,event_id,target_event_id,"
                        "timestamp_local,timestamp_utc,note)")
             db.executemany("INSERT INTO events VALUES (?,?,?,?,?,?,?)", [
